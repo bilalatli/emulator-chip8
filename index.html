@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHIP-8 Emulator</title>
+  <link rel="stylesheet" href="./src/ui/styles.css" />
+</head>
+
+<body>
+  <div id="app">
+    <header>
+      <h1>CHIP-8 Emulator</h1>
+      <div class="status-bar">
+        <span id="status-text">Ready</span>
+      </div>
+    </header>
+
+    <main>
+      <div class="display-container">
+        <canvas id="display" width="640" height="320"></canvas>
+      </div>
+
+      <div class="controls-container">
+        <div class="control-group">
+          <label>ROM Selection</label>
+          <div class="rom-controls">
+            <select id="rom-select">
+              <option value="" disabled selected>Select Preset ROM</option>
+              <option
+                value="https://raw.githubusercontent.com/kripod/chip8-roms/master/games/Brix%20%5BAndreas%20Gustafsson%2C%201990%5D.ch8">
+                Brix</option>
+              <option value="https://raw.githubusercontent.com/kripod/chip8-roms/master/games/Pong%20(1%20player).ch8">
+                Pong</option>
+              <option
+                value="https://raw.githubusercontent.com/kripod/chip8-roms/master/games/Tetris%20%5BFran%20Dachille%2C%201991%5D.ch8">
+                Tetris</option>
+              <option value="https://raw.githubusercontent.com/kripod/chip8-roms/master/games/Soccer.ch8">
+                Soccer</option>
+              <option
+                value="https://raw.githubusercontent.com/kripod/chip8-roms/master/games/Space%20Invaders%20%5BDavid%20Winter%5D.ch8">
+                Invaders</option>
+            </select>
+
+            <div class="rom-divider">OR LOAD URL</div>
+
+            <div class="url-input-group">
+              <input type="text" id="rom-url-input" placeholder="Paste .ch8 URL here..." />
+              <button id="btn-load-url">Load</button>
+            </div>
+
+            <div class="rom-divider">OR UPLOAD FILE</div>
+
+            <input type="file" id="rom-file" accept=".ch8,.rom" />
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label>Simulation</label>
+          <div class="sim-controls">
+            <button id="btn-play-pause">Play</button>
+            <button id="btn-reset">Reset</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label>Speed</label>
+          <select id="speed-select">
+            <option value="10">Debug (10Hz)</option>
+            <option value="60">Very Slow (60Hz)</option>
+            <option value="120">Slow (120Hz)</option>
+            <option value="240">Moderate (240Hz)</option>
+            <option value="500">Fast (500Hz)</option>
+            <option value="700" selected>Normal (700Hz)</option>
+            <option value="1000">Turbo (1000Hz)</option>
+            <option value="0">Unlimited</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label>Volume</label>
+          <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="0.5" />
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="keypad-info">
+        <p>Keypad Mapping:</p>
+        <div class="keypad-grid">
+          <span>1</span><span>2</span><span>3</span><span>C</span>
+          <span>4</span><span>5</span><span>6</span><span>D</span>
+          <span>7</span><span>8</span><span>9</span><span>E</span>
+          <span>A</span><span>0</span><span>B</span><span>F</span>
+        </div>
+        <p>Keyboard: 1234 QWER ASDF ZXCV</p>
+      </div>
+    </footer>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+
+</html>
